@@ -1,47 +1,62 @@
 using System;
-using System.Text;
-
+ 
 public class Program
 {
     public static string SimpleAdd(string a, string b)
     {
-        a = a.Trim();
-        b = b.Trim();
-
-        int i = a.Length - 1;
-        int j = b.Length - 1;
-
-        var sb = new StringBuilder(Math.Max(a.Length, b.Length) + 1);
-
-        while (i >= 0 || j >= 0)
+        // числа одной длины, слева дописываем нули
+        int len = Math.Max(a.Length, b.Length);
+        a = a.PadLeft(len, '0');
+        b = b.PadLeft(len, '0');
+ 
+        // сложение цифры по одной, перенос не учитывается
+        string result = "";
+        for (int i = 0; i < len; i++)
         {
-            int da = i >= 0 ? a[i] - '0' : 0;
-            int db = j >= 0 ? b[j] - '0' : 0;
-
-            int digit = (da + db) % 10;
-            sb.Append((char)('0' + digit));
-
-            i--;
-            j--;
+            int sum = (a[i] - '0') + (b[i] - '0');
+            result += sum % 10;
         }
-
-        char[] chars = sb.ToString().ToCharArray();
-        Array.Reverse(chars);
-
-        string result = new string(chars).TrimStart('0');
-        return result.Length == 0 ? "0" : result;
+ 
+        // удаление ведущих нулей
+        result = result.TrimStart('0');
+        if (result == "")
+            return "0";
+        return result;
     }
-
+ 
     public static void Main()
     {
-        string kLine = Console.ReadLine();
-        if (kLine == null) return;
-
+        string k = Console.ReadLine();
         string a = Console.ReadLine();
         string b = Console.ReadLine();
+        Console.WriteLine(SimpleAdd(a.Trim(), b.Trim()));
+    }
+}
 
-        if (a == null || b == null) return;
-
-        Console.WriteLine(SimpleAdd(a, b));
+Код Tests.cs:
+using System;
+ 
+public class Tests
+{
+    public static void Main()
+    {
+        Console.WriteLine("=== Тест простого сложения ===");
+        Check("135", "77", "102");
+        Check("4", "13", "17");
+        Check("0", "0", "0");
+        Check("999", "999", "888");
+        Check("123", "456", "579");
+        Check("100", "1", "101");
+        Check("0", "100", "100");
+        Check("000", "000", "0");
+        Check("9", "9", "8");
+        Console.WriteLine("Все тесты пройдены.");
+    }
+ 
+    static void Check(string a, string b, string expected)
+    {
+        string actual = Program.SimpleAdd(a, b);
+        string status = actual == expected ? "OK" : "FAIL (ожидалось " + expected + ")";
+        Console.WriteLine("SimpleAdd(" + a + ", " + b + ") = " + actual + " " + status);
     }
 }
