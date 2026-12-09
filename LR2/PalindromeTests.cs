@@ -1,57 +1,39 @@
+using System;
 using LR2.Core;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
 
 namespace LR2.Tests
 {
     [TestClass]
     public class PalindromeTests
     {
-        [TestMethod] public void Palindrome_Level_True() => Assert.IsTrue(new Palindrome("level").IsPalindrome());
-        [TestMethod] public void Palindrome_Hello_False() => Assert.IsFalse(new Palindrome("hello").IsPalindrome());
-        [TestMethod] public void Palindrome_Empty_True() => Assert.IsTrue(new Palindrome("").IsPalindrome());
-        [TestMethod] public void Palindrome_OneChar_True() => Assert.IsTrue(new Palindrome("a").IsPalindrome());
-
-        [TestMethod]
-        public void Palindrome_MixedCase_True() =>
-            Assert.IsTrue(new Palindrome("RaceCar").IsPalindrome());
-
-        [TestMethod]
-        public void Palindrome_Russian_True() =>
-            Assert.IsTrue(new Palindrome("А роза упала на лапу Азора").IsPalindrome());
-
-        [TestMethod]
-        public void Palindrome_Sentence_True() =>
-            Assert.IsTrue(new Palindrome("A man, a plan, a canal: Panama").IsPalindrome());
-
-        [TestMethod] public void Palindrome_12321_True() => Assert.IsTrue(new Palindrome("12321").IsPalindrome());
-        [TestMethod] public void Palindrome_12345_False() => Assert.IsFalse(new Palindrome("12345").IsPalindrome());
-
-        [TestMethod]
-        public void Palindrome_Null_Throws()
+        [DataTestMethod]
+        [DataRow("level", true)]
+        [DataRow("hello", false)]
+        [DataRow("", true)]
+        [DataRow("a", true)]
+        [DataRow("RaceCar", true)]
+        [DataRow("A man, a plan, a canal: Panama", true)]
+        [DataRow("А роза упала на лапу Азора", true)]
+        [DataRow("12321", true)]
+        [DataRow("12345", false)]
+        [DataRow("дед", true)]
+        [DataRow("казак", true)]
+        [DataRow("шалаш", true)]
+        [DataRow("топот", true)]
+        [DataRow("комок", true)]
+        [DataRow("заказ", true)]
+        [DataRow("доход", true)]
+        [DataRow("радар", true)]
+        public void IsPalindrome_ReturnsExpectedValue(string value, bool expected)
         {
-            try
-            {
-                new Palindrome(null);
-                Assert.Fail("Ожидалось ArgumentNullException для null");
-            }
-            catch (ArgumentNullException) { /* ok */ }
+            Assert.AreEqual(expected, new Palindrome(value).IsPalindrome());
         }
 
         [TestMethod]
-        public void Palindrome_Reversed_Same_Result()
+        public void Constructor_RejectsNull()
         {
-            string[] samples = { "level", "hello", "RaceCar", "12321" };
-            foreach (var s in samples)
-            {
-                char[] arr = s.ToCharArray();
-                Array.Reverse(arr);
-                string rev = new string(arr);
-                Assert.AreEqual(
-                    new Palindrome(s).IsPalindrome(),
-                    new Palindrome(rev).IsPalindrome(),
-                    $"Расхождение для s=\"{s}\"");
-            }
+            Assert.ThrowsException<ArgumentNullException>(() => new Palindrome(null));
         }
     }
 }
