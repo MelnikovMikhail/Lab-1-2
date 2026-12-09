@@ -15,5 +15,4 @@ Tests               # запуск тестов
 ```
 LcmTests.cs         # тесты для класса lcm
 PalindromeTests.cs  # тесты для класса palindrome
-Program.cs          № для вывода в консоль
 ```
