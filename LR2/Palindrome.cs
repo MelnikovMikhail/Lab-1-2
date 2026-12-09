@@ -14,21 +14,21 @@ namespace LR2.Core
 
         public bool IsPalindrome()
         {
-            var sb = new StringBuilder(Value.Length);
-            foreach (char c in Value)
+            // Убираем пробелы и знаки препинания, приводим буквы к нижнему регистру
+            var builder = new StringBuilder(Value.Length);
+            foreach (char symbol in Value)
             {
-                if (char.IsLetterOrDigit(c))
-                    sb.Append(char.ToLowerInvariant(c));
+                if (char.IsLetterOrDigit(symbol))
+                    builder.Append(char.ToLowerInvariant(symbol));
             }
 
-            string s = sb.ToString();
-            int i = 0, j = s.Length - 1;
-            while (i < j)
+            string text = builder.ToString();
+            for (int i = 0; i < text.Length / 2; i++)
             {
-                if (s[i] != s[j]) return false;
-                i++;
-                j--;
+                if (text[i] != text[text.Length - 1 - i])
+                    return false;
             }
+
             return true;
         }
     }
